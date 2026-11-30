@@ -14,7 +14,7 @@ chmod 644 /etc/profile.d/earth2studio.sh
 source /etc/profile.d/earth2studio.sh
 
 # Locate the cloned repo: next to this script, or wherever Brev cloned it.
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
 REPO_DIR=""
 for d in "${SCRIPT_DIR}/.." /workspace/earth2academy /workspace/earth2-academy /home/*/earth2-academy /home/*/earth2academy /root/earth2-academy "$PWD"; do
     if [[ -d "$d/docs/notebooks" ]]; then REPO_DIR="$(cd "$d" && pwd)"; break; fi
