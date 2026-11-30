@@ -1,0 +1,30 @@
+# Earth2Academy on NVIDIA Brev (Docker Compose mode).
+# Starts the NGC PyTorch container, installs Earth2Studio via
+# environment/brev.sh, and serves JupyterLab on port 8888 from
+# docs/notebooks.
+services:
+  earth2academy:
+    image: nvcr.io/nvidia/pytorch:26.06-py3
+    command:
+      - bash
+      - -c
+      - curl -fsSL https://raw.githubusercontent.com/SepidehKhajehei/earth2-academy/main/environment/brev.sh -o /tmp/brev.sh && bash /tmp/brev.sh
+    ports:
+      - "8888:8888"
+    ipc: host
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    volumes:
+      - workspace:/workspace
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  workspace:
