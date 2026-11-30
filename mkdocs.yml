@@ -1,0 +1,122 @@
+site_name: Earth2Academy
+site_description: Training on AI inference workflows in Earth2Studio
+repo_url: https://github.com/SepidehKhajehei/earth2-academy
+repo_name: modulus/earth-2/earth2academy
+# Flat .html URLs so relative paths inside notebooks (images/, ./other.ipynb)
+# resolve identically in Jupyter and on the built site.
+use_directory_urls: false
+# Root index.html is required for GitLab Pages; keep it out of the tab nav.
+not_in_nav: |
+  /index.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  features:
+    - announce.dismiss
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - content.code.annotate
+    - navigation.indexes
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  font:
+    code: Roboto Mono
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: light
+      primary: custom
+      accent: lime
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: dark
+      primary: custom
+      accent: lime
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  logo: assets/logo/earth2studio-mark.svg
+  favicon: assets/logo/earth2studio-mark.svg
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - assets/css/color-schemes.css
+  - assets/css/fonts.css
+  - assets/css/custom-material.css
+  - assets/css/fa-title.css
+
+plugins:
+  - search
+  - mkdocs-jupyter:
+      include: ["*.ipynb"]
+      include_source: true
+      execute: false
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      options:
+        custom_icons:
+          - overrides/.icons
+  - pymdownx.tabbed:
+      alternate_style: true
+  - def_list
+  - admonition
+  - footnotes
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/NVIDIA/earth2studio
+
+copyright: |
+  &copy; Copyright 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.
+
+nav:
+  - Earth2Academy:
+      - Foundations:
+          - 1. Welcome & Introduction: notebooks/01-welcome-and-introduction.ipynb
+          - 2. Medium-Range Forecasting: notebooks/02-medium-range-forecasting.ipynb
+          - 3. Earth2Studio Software Architecture, Models & Observations: notebooks/03-software-architecture.ipynb
+          - 4. Earth2Studio Data & I/O: notebooks/04-data-and-io.ipynb
+      - Forecasting:
+          - "5. Hands-On: Your First Earth2 Forecast": notebooks/05-first-earth2-forecast.ipynb
+          - 6. Forecast Analysis & Visualization: notebooks/06-forecast-analysis-visualization.ipynb
+          - 7. Medium-Range Forecasting: notebooks/07-medium-range-forecasting.ipynb
+          - 8. Ensembles & Uncertainty Quantification: notebooks/08-ensembles-uq.ipynb
+      - Advanced Earth-System Workflows:
+          - 9. Downscaling & Super-Resolution: notebooks/09-downscaling.ipynb
+          - 12. Seasonal, Climate & Coupled Earth-System Modeling: notebooks/12-seasonal-climate-coupled.ipynb
+          - 13. Forecast Verification & Evaluation: notebooks/13-validation.ipynb
+      - Severe Weather & Nowcasting:
+          - 10. Severe Weather & Nowcasting: notebooks/10-severe-weather-nowcasting.ipynb
+          - 14. Nowcasting: notebooks/14-nowcasting.ipynb
+      - Data Assimilation:
+          - 11. Data Assimilation: notebooks/11-data-assimilation.ipynb
+  - Workshops:
+      - workshops/index.md
+      - AIS: workshops/ais.md
+  - Resources:
+      - Prior Trainings & Resources: resources.md

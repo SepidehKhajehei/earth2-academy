@@ -1,0 +1,8 @@
+site/
+public/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+uv.lock
+.DS_Store
+.cache/

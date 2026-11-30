@@ -1,0 +1,14 @@
+/* Font Awesome "graduation-cap" icon in front of the site title in the header.
+   The SVG is used as a mask so it takes the header text colour in both
+   colour schemes. Source: Material's bundled fontawesome/solid/graduation-cap. */
+.md-header__topic:first-child .md-ellipsis::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.45em;
+  vertical-align: -0.18em;
+  background-color: currentColor;
+  -webkit-mask: url("../logo/fa-graduation-cap.svg") no-repeat center / contain;
+  mask: url("../logo/fa-graduation-cap.svg") no-repeat center / contain;
+}
