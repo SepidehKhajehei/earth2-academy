@@ -96,18 +96,18 @@ copyright: |
 
 nav:
   - Earth2Academy:
-      - Forecasting:
-          - 1. Welcome to NVIDIA Earth-2: notebooks/01-welcome-and-introduction.ipynb
-          - 2. Medium-Range Forecasting: notebooks/02-medium-range-forecasting.ipynb
-          - 3. Exploration and Validation: notebooks/03-exploration-and-validation.ipynb
-          - 4. Downscaling Pipeline: notebooks/04-downscaling-pipeline.ipynb
-      - Severe Weather & Nowcasting:
-          - 5. Severe Weather & Nowcasting: notebooks/05-severe-weather-nowcasting.ipynb
-          - 6. Nowcasting: notebooks/06-nowcasting.ipynb
-      - Data Assimilation:
-          - 7. Data Assimilation: notebooks/07-data-assimilation.ipynb
-      - Seasonal & Climate:
-          - 8. Seasonal, Climate & Coupled Earth-System Modeling: notebooks/08-seasonal-climate-coupled.ipynb
+      - "Session 1: Earth2Studio":
+          - 1. Welcome to NVIDIA Earth-2: notebooks/session-1-earth2studio/01-welcome-and-introduction.ipynb
+          - 2. Medium-Range Forecasting: notebooks/session-1-earth2studio/02-medium-range-forecasting.ipynb
+          - 3. Exploration and Validation: notebooks/session-1-earth2studio/03-exploration-and-validation.ipynb
+          - 4. Downscaling Pipeline: notebooks/session-1-earth2studio/04-downscaling-pipeline.ipynb
+          - 5. Severe Weather & Nowcasting: notebooks/session-1-earth2studio/05-severe-weather-nowcasting.ipynb
+          - 6. Nowcasting: notebooks/session-1-earth2studio/06-nowcasting.ipynb
+          - 7. Data Assimilation: notebooks/session-1-earth2studio/07-data-assimilation.ipynb
+          - 8. Seasonal, Climate & Coupled Earth-System Modeling: notebooks/session-1-earth2studio/08-seasonal-climate-coupled.ipynb
+      - "Session 2: Training StormCast":
+          - 1. Training: notebooks/session-2-stormcast/notebooks/stormcast_training_notebook.ipynb
+          - 2. Inference: notebooks/session-2-stormcast/notebooks/stormcast_inference_notebook.ipynb
   - Workshops:
       - workshops/index.md
       - AIS: workshops/ais.md
