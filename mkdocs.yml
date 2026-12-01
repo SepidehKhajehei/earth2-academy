@@ -96,25 +96,18 @@ copyright: |
 
 nav:
   - Earth2Academy:
-      - Foundations:
-          - 1. Welcome & Introduction: notebooks/01-welcome-and-introduction.ipynb
-          - 2. Medium-Range Forecasting: notebooks/02-medium-range-forecasting.ipynb
-          - 3. Earth2Studio Software Architecture, Models & Observations: notebooks/03-software-architecture.ipynb
-          - 4. Earth2Studio Data & I/O: notebooks/04-data-and-io.ipynb
       - Forecasting:
-          - "5. Hands-On: Your First Earth2 Forecast": notebooks/05-first-earth2-forecast.ipynb
-          - 6. Forecast Analysis & Visualization: notebooks/06-forecast-analysis-visualization.ipynb
-          - 7. Medium-Range Forecasting: notebooks/07-medium-range-forecasting.ipynb
-          - 8. Ensembles & Uncertainty Quantification: notebooks/08-ensembles-uq.ipynb
-      - Advanced Earth-System Workflows:
-          - 9. Downscaling & Super-Resolution: notebooks/09-downscaling.ipynb
-          - 12. Seasonal, Climate & Coupled Earth-System Modeling: notebooks/12-seasonal-climate-coupled.ipynb
-          - 13. Forecast Verification & Evaluation: notebooks/13-validation.ipynb
+          - 1. Welcome to NVIDIA Earth-2: notebooks/01-welcome-and-introduction.ipynb
+          - 2. Medium-Range Forecasting: notebooks/02-medium-range-forecasting.ipynb
+          - 3. Exploration and Validation: notebooks/03-exploration-and-validation.ipynb
+          - 4. Downscaling Pipeline: notebooks/04-downscaling-pipeline.ipynb
       - Severe Weather & Nowcasting:
-          - 10. Severe Weather & Nowcasting: notebooks/10-severe-weather-nowcasting.ipynb
-          - 14. Nowcasting: notebooks/14-nowcasting.ipynb
+          - 5. Severe Weather & Nowcasting: notebooks/05-severe-weather-nowcasting.ipynb
+          - 6. Nowcasting: notebooks/06-nowcasting.ipynb
       - Data Assimilation:
-          - 11. Data Assimilation: notebooks/11-data-assimilation.ipynb
+          - 7. Data Assimilation: notebooks/07-data-assimilation.ipynb
+      - Seasonal & Climate:
+          - 8. Seasonal, Climate & Coupled Earth-System Modeling: notebooks/08-seasonal-climate-coupled.ipynb
   - Workshops:
       - workshops/index.md
       - AIS: workshops/ais.md

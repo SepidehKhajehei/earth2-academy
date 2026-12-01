@@ -13,33 +13,23 @@ in `docs/notebooks/`.
 
 ## Course Outline
 
-Fourteen sessions across five tracks — Foundations, Forecasting,
-Advanced Earth-System Workflows, Severe Weather & Nowcasting, and Data
-Assimilation.
-
-### Foundations
-1. Welcome & Earth2Studio Vision
-2. Science of AI Weather & Earth-System Modeling
-3. Earth2Studio Software Architecture, Models & Observations
-4. Earth2Studio Data & I/O
+Eight hands-on chapters, each a Jupyter notebook in `docs/notebooks/`:
 
 ### Forecasting
-5. Hands-On: Your First Earth2 Forecast
-6. Forecast Analysis & Visualization
-7. Medium-Range Forecasting
-8. Ensembles & Uncertainty Quantification
-
-### Advanced Earth-System Workflows
-9. Downscaling & Super-Resolution
-12. Seasonal, Climate & Coupled Earth-System Modeling
-13. Forecast Verification & Evaluation
+1. Welcome to NVIDIA Earth-2
+2. Medium-Range Forecasting
+3. Exploration and Validation
+4. Downscaling Pipeline
 
 ### Severe Weather & Nowcasting
-10. Severe Weather & Nowcasting
-14. Nowcasting
+5. Severe Weather & Nowcasting
+6. Nowcasting
 
 ### Data Assimilation
-11. Data Assimilation
+7. Data Assimilation
+
+### Seasonal & Climate
+8. Seasonal, Climate & Coupled Earth-System Modeling
 
 ## Prerequisites
 
@@ -59,19 +49,18 @@ mkdocs serve
 
 Then open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-### Running the lab notebooks
+### Running the notebooks
 
-Three session notebooks (05 first forecast, 13 validation, 09
-downscaling) contain NVIDIA's GTC 2025 Earth-2 lab exercises in full
-plus marked Earth2Academy additions. Unlike the other sessions, these
-need a GPU and Earth2Studio
-with the `sfno`, `corrdiff`, `precip-afno-v2`, `perturbation`,
-`statistics` and `data` extras:
+The notebooks need an NVIDIA GPU (1x H100 80 GB recommended) and
+Earth2Studio with several model extras. The easiest path is the NVIDIA
+Brev launchable, which uses `docker-compose.yml` to start
+`nvcr.io/nvidia/pytorch:26.06-py3`, runs `environment/brev.sh` to install
+Earth2Studio, and opens JupyterLab in `docs/notebooks/` on port 8888.
+To build the same environment yourself, run `environment/brev.sh` inside
+that container image (see `environment/README.md`).
 
-```bash
-pip install -r requirements-notebooks.txt   # see file header for torch-harmonics/makani
-cd docs/notebooks && E2A_DATA=./data jupyter lab
-```
+Run the chapters in order: chapter 3 reads the forecast that chapter 2
+writes to `/workspace/data`.
 
 ## Acknowledgments
 
