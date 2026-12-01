@@ -27,7 +27,7 @@ NOTEBOOK_DIR="$REPO_DIR/docs/notebooks"
 mkdir -p /workspace/data "$EARTH2STUDIO_CACHE"
 
 export E2S_TAG=d654ad243d54a69b3d0251275dc29e0c96d402a1
-export E2S_EXTRAS=aifsens,aurora,cosmo,da-cosmo,da-interp,data,statistics,stormcast-conus,stormscope,utils
+export E2S_EXTRAS=aifsens,aurora,cosmo,cyclone,da-cosmo,da-healda,da-interp,data,statistics,stormcast-conus,stormscope,utils,windgust-afno
 
 curl -LsSf https://astral.sh/uv/0.13.1/install.sh |
     env UV_UNMANAGED_INSTALL=/usr/local/bin sh

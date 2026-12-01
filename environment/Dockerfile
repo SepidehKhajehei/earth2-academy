@@ -11,7 +11,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     NATTEN_CUDA_ARCH=9.0 \
     NATTEN_N_WORKERS=8
 ENV E2S_TAG=0602bd509e5f796b594a5eb55322b3f26459dc65
-ENV E2S_EXTRAS=aifsens,aurora,cosmo,da-cosmo,da-interp,data,statistics,stormcast-conus,stormscope,utils
+ENV E2S_EXTRAS=aifsens,aurora,cosmo,cyclone,da-cosmo,da-healda,da-interp,data,statistics,stormcast-conus,stormscope,utils,windgust-afno
 
 # Install dependencies
 COPY --from=ghcr.io/astral-sh/uv:0.12.1 /uv /uvx /bin/
