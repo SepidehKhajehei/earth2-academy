@@ -6,7 +6,7 @@
 >   HRRR + ERA5 for training, 1 day for validation, Bay Area window, a few MB)
 >   instead of the year of data provided on the GTC lab machines.
 > - The training notebook prepares the data, runs training (default 5,000
->   steps, ~8 min on one H100; the original used 20,000), and exports the model.
+>   steps; the original used 20,000), and exports the model.
 > - The mini dataset is loaded into memory, and validation plots only the first
 >   two samples (`training.validation_plot_samples`), which makes training
 >   much faster on one GPU.
