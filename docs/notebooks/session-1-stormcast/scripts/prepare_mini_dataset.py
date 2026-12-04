@@ -1,4 +1,4 @@
-"""Build the small StormCast-mini dataset used by the session-2 notebooks.
+"""Build the small StormCast-mini dataset used by the session-1 notebooks.
 
 Downloads a few days of hourly HRRR (u10m, v10m, t2m) and ERA5 (26 variables)
 for a 64 x 64 HRRR window around San Jose, CA, and writes the layout expected

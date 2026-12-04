@@ -15,8 +15,16 @@ in `docs/notebooks/`.
 
 Two sessions of hands-on Jupyter notebooks in `docs/notebooks/`.
 
-### Session 1: AI weather and climate workflows with Earth2Studio
-`docs/notebooks/session-1-earth2studio/`
+### Session 1: Training a regional model (StormCast) with PhysicsNeMo
+`docs/notebooks/session-1-stormcast/`, adapted from the GTC 2026 lab
+*Hands-On with Earth-2* (see that folder's README).
+
+1. Training: build a small HRRR/ERA5 dataset and train a mini StormCast
+   diffusion model over the San Francisco Bay Area
+2. Inference: run the trained model in Earth2Studio
+
+### Session 2: AI weather and climate workflows with Earth2Studio
+`docs/notebooks/session-2-earth2studio/`
 
 1. Welcome to NVIDIA Earth-2
 2. Medium-Range Forecasting
@@ -26,14 +34,6 @@ Two sessions of hands-on Jupyter notebooks in `docs/notebooks/`.
 6. Nowcasting
 7. Data Assimilation
 8. Seasonal, Climate & Coupled Earth-System Modeling
-
-### Session 2: Training a regional model (StormCast) with PhysicsNeMo
-`docs/notebooks/session-2-stormcast/`, adapted from the GTC 2026 lab
-*Hands-On with Earth-2* (see that folder's README).
-
-1. Training: build a small HRRR/ERA5 dataset and train a mini StormCast
-   diffusion model over the San Francisco Bay Area
-2. Inference: run the trained model in Earth2Studio
 
 ## Prerequisites
 
@@ -59,15 +59,15 @@ The notebooks need an NVIDIA GPU (1x H100 80 GB recommended) and
 Earth2Studio with several model extras. The easiest path is the NVIDIA
 Brev launchable, which uses `docker-compose.yml` to start
 `nvcr.io/nvidia/pytorch:26.06-py3`, runs `environment/brev.sh` to install
-Earth2Studio, sets up a separate PhysicsNeMo 1.3 kernel for session 2, and
+Earth2Studio, sets up a separate PhysicsNeMo 1.3 kernel for session 1, and
 opens JupyterLab in `docs/notebooks/` on port 8888.
 To build the same environment yourself, run `environment/brev.sh` inside
 that container image (see `environment/README.md`).
 
-Run the chapters in order: in session 1, chapter 3 reads the forecast that
-chapter 2 writes to `/workspace/data`; in session 2, the inference notebook
-uses the model exported by the training notebook. Session 2 notebooks use the
-"Session 2: StormCast (PhysicsNeMo 1.3)" kernel.
+Run the notebooks in order: in session 1, the inference notebook uses the
+model exported by the training notebook; in session 2, chapter 3 reads the
+forecast that chapter 2 writes to `/workspace/data`. Session 1 notebooks use
+the "Session 1: StormCast (PhysicsNeMo 1.3)" kernel.
 
 ## Acknowledgments
 

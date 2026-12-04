@@ -53,30 +53,30 @@ python -c "import earth2studio; print('earth2studio', earth2studio.__version__)"
 python -c "import natten; print(natten.HAS_LIBNATTEN)"
 python -c "import flash_attn; print('flash_attn', flash_attn.__version__)"
 
-# --- Session 2 (GTC 2026 StormCast training lab) -----------------------------
+# --- Session 1 (GTC 2026 StormCast training lab) -----------------------------
 # The lab targets the PhysicsNeMo 1.x API, which PhysicsNeMo 2.x removed, so it
 # gets its own venv (reusing the container's torch etc.) and Jupyter kernel.
-S2_DIR="$NOTEBOOK_DIR/session-2-stormcast"
-S2_VENV=/opt/session2-venv
-if [[ -d "$S2_DIR" ]]; then
-    python -m venv --system-site-packages "$S2_VENV"
-    "$S2_VENV/bin/python" -m pip install --quiet --no-cache-dir \
+S1_DIR="$NOTEBOOK_DIR/session-1-stormcast"
+S1_VENV=/opt/session1-venv
+if [[ -d "$S1_DIR" ]]; then
+    python -m venv --system-site-packages "$S1_VENV"
+    "$S1_VENV/bin/python" -m pip install --quiet --no-cache-dir \
         "nvidia-physicsnemo==1.3.0" "warp-lang==1.10.1" "torch-optimi"
-    "$S2_VENV/bin/python" -m ipykernel install --prefix /usr/local \
-        --name session2-stormcast --display-name "Session 2: StormCast (PhysicsNeMo 1.3)" \
-        --env PATH "$S2_VENV/bin:$PATH"
-    "$S2_VENV/bin/python" -c "import physicsnemo; print('session 2 physicsnemo', physicsnemo.__version__)"
+    "$S1_VENV/bin/python" -m ipykernel install --prefix /usr/local \
+        --name session1-stormcast --display-name "Session 1: StormCast (PhysicsNeMo 1.3)" \
+        --env PATH "$S1_VENV/bin:$PATH"
+    "$S1_VENV/bin/python" -c "import physicsnemo; print('session 1 physicsnemo', physicsnemo.__version__)"
 
     # The lab's notebooks use /dli/workshop, /data and /output (as on the GTC machines).
-    mkdir -p /dli /workspace/session2/data /workspace/session2/output
-    ln -sfn "$S2_DIR" /dli/workshop
-    ln -sfn /workspace/session2/data /data
-    ln -sfn /workspace/session2/output /output
+    mkdir -p /dli /workspace/session1/data /workspace/session1/output
+    ln -sfn "$S1_DIR" /dli/workshop
+    ln -sfn /workspace/session1/data /data
+    ln -sfn /workspace/session1/output /output
 
     # Build the small training dataset in the background (~3 min) so it is ready
-    # by the time learners reach session 2; the notebook re-runs it if needed.
-    (cd "$S2_DIR" && nohup "$S2_VENV/bin/python" scripts/prepare_mini_dataset.py \
-        --data-dir /data > /workspace/session2/prepare_data.log 2>&1 &)
+    # by the time learners reach session 1; the notebook re-runs it if needed.
+    (cd "$S1_DIR" && nohup "$S1_VENV/bin/python" scripts/prepare_mini_dataset.py \
+        --data-dir /data > /workspace/session1/prepare_data.log 2>&1 &)
 fi
 
 cd "$NOTEBOOK_DIR"
