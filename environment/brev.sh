@@ -9,6 +9,7 @@ export NGC_CLI_ORG=no-org
 export NGC_CLI_TEAM=no-team
 export LOGURU_LEVEL=INFO
 export E2A_DATA=/workspace/data
+export E2A_PREFETCH_DIR=/workspace/data/prefetch
 EOF
 chmod 644 /etc/profile.d/earth2studio.sh
 source /etc/profile.d/earth2studio.sh
@@ -53,11 +54,13 @@ python -c "import earth2studio; print('earth2studio', earth2studio.__version__)"
 python -c "import natten; print(natten.HAS_LIBNATTEN)"
 python -c "import flash_attn; print('flash_attn', flash_attn.__version__)"
 
-# Pre-download AIFS-ENS weights (~0.9 GB) so Session 2 chapter 2 doesn't stall
-# on HuggingFace rate limits ("Retrying ...") when learners load the model.
-# Non-fatal: if it fails, the notebook still downloads on first use.
-python "$REPO_DIR/environment/prefetch_models.py" \
-    || echo "WARNING: model prefetch failed; notebooks will download on first use"
+# Prefetch a fallback copy of every model and data request in Session 2
+# (~10 GB, runs in the background). The notebooks still download live first;
+# utils/fallback.py loads this copy only if a live download fails or stalls.
+# A separate EARTH2STUDIO_CACHE keeps it apart from the notebooks' live cache.
+mkdir -p "$E2A_PREFETCH_DIR"
+(EARTH2STUDIO_CACHE="$E2A_PREFETCH_DIR/cache" nohup python "$REPO_DIR/environment/prefetch.py" \
+    > "$E2A_PREFETCH_DIR/prefetch.log" 2>&1 &)
 
 # --- Session 1 (GTC 2026 StormCast training lab) -----------------------------
 # The lab targets the PhysicsNeMo 1.x API, which PhysicsNeMo 2.x removed, so it
