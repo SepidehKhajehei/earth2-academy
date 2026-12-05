@@ -53,6 +53,12 @@ python -c "import earth2studio; print('earth2studio', earth2studio.__version__)"
 python -c "import natten; print(natten.HAS_LIBNATTEN)"
 python -c "import flash_attn; print('flash_attn', flash_attn.__version__)"
 
+# Pre-download AIFS-ENS weights (~0.9 GB) so Session 2 chapter 2 doesn't stall
+# on HuggingFace rate limits ("Retrying ...") when learners load the model.
+# Non-fatal: if it fails, the notebook still downloads on first use.
+python "$REPO_DIR/environment/prefetch_models.py" \
+    || echo "WARNING: model prefetch failed; notebooks will download on first use"
+
 # --- Session 1 (GTC 2026 StormCast training lab) -----------------------------
 # The lab targets the PhysicsNeMo 1.x API, which PhysicsNeMo 2.x removed, so it
 # gets its own venv (reusing the container's torch etc.) and Jupyter kernel.
