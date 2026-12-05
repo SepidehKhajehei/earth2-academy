@@ -55,4 +55,34 @@ for make_package, name in FILES:
     else:
         failed += 1
 
+# AIFSENS.load_model() also fetches invariant fields (lsm, sdor, slor, z) from
+# IFS open data on its default "aws" mirror, and caches them as invariants.pt.
+# That AWS object can return 503 indefinitely (the client retries 500 times,
+# 120 s apart), so build the cache file here, trying Google first.
+import os  # noqa: E402
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+from earth2studio.data import IFS  # noqa: E402
+from earth2studio.data.utils import fetch_data  # noqa: E402
+
+cache_dir = Package.default_cache("aifs-ens-1.0")
+invariants_path = os.path.join(cache_dir, "invariants.pt")
+if not os.path.exists(invariants_path):
+    for source in ["google", "aws"]:
+        try:
+            invariants, _ = fetch_data(
+                source=IFS(source=source, cache=True, verbose=False),
+                time=np.array([np.datetime64("2026-01-01T00:00:00")]),
+                variable=["lsm", "sdor", "slor", "z"],
+            )
+            os.makedirs(cache_dir, exist_ok=True)
+            torch.save(invariants.squeeze(), invariants_path)
+            print(f"prefetch ok: {invariants_path} (from {source})", flush=True)
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"prefetch invariants from {source} failed: {e}", flush=True)
+    else:
+        failed += 1
+
 sys.exit(1 if failed else 0)
