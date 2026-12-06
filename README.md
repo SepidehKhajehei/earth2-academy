@@ -1,4 +1,6 @@
 # Earth2Academy
+https://nvidia.github.io/earth2academy/workshops/2026-agu-brev.html
+
 
 https://brev.nvidia.com/launchable/deploy?launchableID=env-3MqMD0zjNWVxO143KJQ0UCU0QEw
 
