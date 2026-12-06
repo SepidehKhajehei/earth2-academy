@@ -36,7 +36,7 @@ Two sessions of hands-on Jupyter notebooks in `docs/notebooks/`.
 Chapters 5 to 8 (Severe Weather & Nowcasting, Nowcasting, Data
 Assimilation, and Seasonal, Climate & Coupled Earth-System Modeling) are
 not part of the current session. They are kept in
-`backup/session-2-earth2studio/`.
+[`backup/earth2studio/`](backup/README.md).
 
 ## Prerequisites
 
