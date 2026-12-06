@@ -1,4 +1,4 @@
-"""Prefetch every model and data request in Session 2, chapters 1-4.
+"""Prefetch every model and data request in chapters 1-4.
 
 Run at instance setup (brev.sh) with EARTH2STUDIO_CACHE pointing into the
 prefetch directory, so this copy is kept separate from the live cache the
@@ -21,7 +21,7 @@ os.environ.setdefault("E2A_ECMWF_RETRIES", "10")
 os.environ.setdefault("E2A_ECMWF_RETRY_AFTER", "30")
 
 NOTEBOOK_DIR = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "docs", "notebooks", "session-2-earth2studio"
+    os.path.dirname(os.path.abspath(__file__)), "..", "docs", "notebooks", "earth2studio"
 )
 sys.path.insert(0, NOTEBOOK_DIR)
 

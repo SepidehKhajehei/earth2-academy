@@ -1,4 +1,4 @@
-> **Earth2Academy session 1.** Adapted from the GTC 2026 lab in
+> **Earth2Academy StormCast module.** Adapted from the GTC 2026 lab in
 > [openhackathons-org/End-to-End-AI-for-Science](https://github.com/openhackathons-org/End-to-End-AI-for-Science/tree/main/workspace/python/jupyter_notebook/GTC2026_HandsOnWithEarth-2)
 > (Apache-2.0). Changes for running on a single cloud GPU (NVIDIA Brev):
 >
@@ -10,10 +10,10 @@
 > - The mini dataset is loaded into memory, and validation plots only the first
 >   two samples (`training.validation_plot_samples`), which makes training
 >   much faster on one GPU.
-> - Runs in its own kernel, "Session 1: StormCast (PhysicsNeMo 1.3)", because
+> - Runs in its own kernel, "StormCast (PhysicsNeMo 1.3)", because
 >   the lab uses the PhysicsNeMo 1.x API. `environment/brev.sh` creates it and
 >   maps `/dli/workshop`, `/data` and `/output` to this folder and
->   `/workspace/session1/`.
+>   `/workspace/stormcast/`.
 > - The original `Dockerfile` and `entrypoint.sh` are not included; use the
 >   repository's Brev setup instead.
 
@@ -46,7 +46,7 @@ docker run --gpus all --ipc host --pid host --shm-size 16g \
 ```
 
 - Navigate to `localhost:8888` in a web browser.
-- Follow the notebooks in `notebooks/`.
+- Follow the notebooks `01-training.ipynb` and `02-inference.ipynb`.
 - For a more detailed description of the training example, see `OVERVIEW.md`.
 
 ## Resources
