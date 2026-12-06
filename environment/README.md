@@ -10,8 +10,10 @@ The notebooks need an NVIDIA GPU (1x H100 80 GB recommended).
 - **`prefetch.py`**: saves a fallback copy (about 10 GB) of every model and
   data request in the Earth2Studio chapters. The notebooks use it only when a
   live download fails or stalls.
-- **`Dockerfile`**: builds the same Earth2Studio environment as a container
-  image, for a container-based deployment.
+- **`Dockerfile`**: container image for the Earth2Studio notebooks. It is not
+  kept in step with `brev.sh`: it pins a different Earth2Studio commit from a
+  different repository, and it does not create the StormCast kernel, the
+  `/dli/workshop` links, or the prefetched fallback copy.
 - **`../docker-compose.yml`**: Brev Docker Compose mode. It starts the
   container and runs `brev.sh` from the `main` branch of this repository.
 

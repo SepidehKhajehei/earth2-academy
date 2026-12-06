@@ -5,7 +5,7 @@
     <title>{{ config.site_name }}</title>
     <meta name="robots" content="noindex">
     <meta http-equiv="refresh" content="0; url={{ page.meta.redirect_to }}">
-    <link rel="canonical" href="{{ config.site_url }}{{ page.meta.redirect_to }}">
+    {% if config.site_url %}<link rel="canonical" href="{{ config.site_url }}{{ page.meta.redirect_to }}">{% endif %}
   </head>
   <body>
     <p><a href="{{ page.meta.redirect_to }}">Go to the course</a></p>
