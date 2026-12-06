@@ -44,8 +44,8 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
   logo: assets/logo/earth2studio-mark.svg
-  # Empty image: no icon in the browser tab.
-  favicon: assets/logo/blank.svg
+  # Browser tab icon: the graduation cap from the header, in NVIDIA green.
+  favicon: assets/logo/favicon.svg
   icon:
     repo: fontawesome/brands/github
 
