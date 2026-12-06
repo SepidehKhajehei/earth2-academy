@@ -1,7 +1,9 @@
 # Earth2Academy
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+[![Site](https://img.shields.io/website?url=https%3A%2F%2Fnvidia.github.io%2Fearth2academy%2F&label=MkDocs&up_message=online&down_message=offline&logo=GitHub&style=flat-square)](https://nvidia.github.io/earth2academy/)
+[![Made with Jupyter](https://img.shields.io/badge/Made%20with-Jupyter-green?style=flat-square&logo=Jupyter&color=green)](https://jupyter.org/try)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg?style=flat-square)](pyproject.toml)
 
 Welcome to Earth2Academy! A hands-on training course on building AI
 inference workflows with [Earth2Studio](https://github.com/NVIDIA/earth2studio),
@@ -16,7 +18,7 @@ in `docs/notebooks/`.
 Two sessions of hands-on Jupyter notebooks in `docs/notebooks/`.
 
 ### Session 1: Training a regional model (StormCast) with PhysicsNeMo
-`docs/notebooks/session-1-stormcast/`, adapted from the GTC 2026 lab
+`docs/notebooks/stormcast/`, adapted from the GTC 2026 lab
 *Hands-On with Earth-2* (see that folder's README).
 
 1. Training: build a small HRRR/ERA5 dataset and train a mini StormCast
@@ -24,7 +26,7 @@ Two sessions of hands-on Jupyter notebooks in `docs/notebooks/`.
 2. Inference: run the trained model in Earth2Studio
 
 ### Session 2: AI weather and climate workflows with Earth2Studio
-`docs/notebooks/session-2-earth2studio/`
+`docs/notebooks/earth2studio/`
 
 1. Welcome to NVIDIA Earth-2
 2. Medium-Range Forecasting
@@ -34,12 +36,13 @@ Two sessions of hands-on Jupyter notebooks in `docs/notebooks/`.
 Chapters 5 to 8 (Severe Weather & Nowcasting, Nowcasting, Data
 Assimilation, and Seasonal, Climate & Coupled Earth-System Modeling) are
 not part of the current session. They are kept in
-`backup/session-2-earth2studio/`.
+[`backup/earth2studio/`](backup/README.md).
 
 ## Prerequisites
 
 Basic Python/Jupyter, plus a background in *either* meteorology *or*
-machine learning. Material targets Earth2Studio **0.18.0**.
+machine learning. Material targets Earth2Studio **0.19.0a0**, the
+commit pinned in `environment/brev.sh` (`d654ad2`).
 
 ## ⌨️ Getting set up
 
@@ -68,7 +71,7 @@ that container image (see `environment/README.md`).
 Run the notebooks in order: in session 1, the inference notebook uses the
 model exported by the training notebook; in session 2, chapter 3 reads the
 forecast that chapter 2 writes to `/workspace/data`. Session 1 notebooks use
-the "Session 1: StormCast (PhysicsNeMo 1.3)" kernel.
+the "StormCast (PhysicsNeMo 1.3)" kernel.
 
 ## Acknowledgments
 

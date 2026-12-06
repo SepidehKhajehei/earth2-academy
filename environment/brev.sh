@@ -54,7 +54,7 @@ python -c "import earth2studio; print('earth2studio', earth2studio.__version__)"
 python -c "import natten; print(natten.HAS_LIBNATTEN)"
 python -c "import flash_attn; print('flash_attn', flash_attn.__version__)"
 
-# Prefetch a fallback copy of every model and data request in Session 2
+# Prefetch a fallback copy of every model and data request in the Earth2Studio chapters
 # (~10 GB, runs in the background). The notebooks still download live first;
 # utils/fallback.py loads this copy only if a live download fails or stalls.
 # A separate EARTH2STUDIO_CACHE keeps it apart from the notebooks' live cache.
@@ -62,30 +62,30 @@ mkdir -p "$E2A_PREFETCH_DIR"
 (EARTH2STUDIO_CACHE="$E2A_PREFETCH_DIR/cache" nohup python "$REPO_DIR/environment/prefetch.py" \
     > "$E2A_PREFETCH_DIR/prefetch.log" 2>&1 &)
 
-# --- Session 1 (GTC 2026 StormCast training lab) -----------------------------
+# --- StormCast module (GTC 2026 StormCast training lab) ----------------------
 # The lab targets the PhysicsNeMo 1.x API, which PhysicsNeMo 2.x removed, so it
 # gets its own venv (reusing the container's torch etc.) and Jupyter kernel.
-S1_DIR="$NOTEBOOK_DIR/session-1-stormcast"
-S1_VENV=/opt/session1-venv
-if [[ -d "$S1_DIR" ]]; then
-    python -m venv --system-site-packages "$S1_VENV"
-    "$S1_VENV/bin/python" -m pip install --quiet --no-cache-dir \
+SC_DIR="$NOTEBOOK_DIR/stormcast"
+SC_VENV=/opt/stormcast-venv
+if [[ -d "$SC_DIR" ]]; then
+    python -m venv --system-site-packages "$SC_VENV"
+    "$SC_VENV/bin/python" -m pip install --quiet --no-cache-dir \
         "nvidia-physicsnemo==1.3.0" "warp-lang==1.10.1" "torch-optimi"
-    "$S1_VENV/bin/python" -m ipykernel install --prefix /usr/local \
-        --name session1-stormcast --display-name "Session 1: StormCast (PhysicsNeMo 1.3)" \
-        --env PATH "$S1_VENV/bin:$PATH"
-    "$S1_VENV/bin/python" -c "import physicsnemo; print('session 1 physicsnemo', physicsnemo.__version__)"
+    "$SC_VENV/bin/python" -m ipykernel install --prefix /usr/local \
+        --name stormcast --display-name "StormCast (PhysicsNeMo 1.3)" \
+        --env PATH "$SC_VENV/bin:$PATH"
+    "$SC_VENV/bin/python" -c "import physicsnemo; print('stormcast physicsnemo', physicsnemo.__version__)"
 
     # The lab's notebooks use /dli/workshop, /data and /output (as on the GTC machines).
-    mkdir -p /dli /workspace/session1/data /workspace/session1/output
-    ln -sfn "$S1_DIR" /dli/workshop
-    ln -sfn /workspace/session1/data /data
-    ln -sfn /workspace/session1/output /output
+    mkdir -p /dli /workspace/stormcast/data /workspace/stormcast/output
+    ln -sfn "$SC_DIR" /dli/workshop
+    ln -sfn /workspace/stormcast/data /data
+    ln -sfn /workspace/stormcast/output /output
 
     # Build the small training dataset in the background (~3 min) so it is ready
-    # by the time learners reach session 1; the notebook re-runs it if needed.
-    (cd "$S1_DIR" && nohup "$S1_VENV/bin/python" scripts/prepare_mini_dataset.py \
-        --data-dir /data > /workspace/session1/prepare_data.log 2>&1 &)
+    # by the time learners reach the StormCast module; the notebook re-runs it if needed.
+    (cd "$SC_DIR" && nohup "$SC_VENV/bin/python" scripts/prepare_mini_dataset.py \
+        --data-dir /data > /workspace/stormcast/prepare_data.log 2>&1 &)
 fi
 
 cd "$NOTEBOOK_DIR"

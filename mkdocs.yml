@@ -1,11 +1,11 @@
 site_name: Earth2Academy
 site_description: Training on AI inference workflows in Earth2Studio
 repo_url: https://github.com/SepidehKhajehei/earth2-academy
-repo_name: modulus/earth-2/earth2academy
+repo_name: SepidehKhajehei/earth2-academy
 # Flat .html URLs so relative paths inside notebooks (images/, ./other.ipynb)
 # resolve identically in Jupyter and on the built site.
 use_directory_urls: false
-# Root index.html is required for GitLab Pages; keep it out of the tab nav.
+# Keep the root index.html out of the tab nav.
 not_in_nav: |
   /index.md
 
@@ -44,7 +44,8 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
   logo: assets/logo/earth2studio-mark.svg
-  favicon: assets/logo/earth2studio-mark.svg
+  # Browser tab icon: the graduation cap from the header, in NVIDIA green.
+  favicon: assets/logo/favicon.svg
   icon:
     repo: fontawesome/brands/github
 
@@ -60,6 +61,8 @@ plugins:
       include: ["*.ipynb"]
       include_source: true
       execute: false
+      # Use the nav labels below as page titles, not each notebook's first heading.
+      ignore_h1_titles: true
 
 markdown_extensions:
   - attr_list
@@ -95,17 +98,18 @@ copyright: |
   &copy; Copyright 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.
 
 nav:
-  - Earth2Academy:
-      - "Session 1: Training StormCast":
-          - 1. Training: notebooks/session-1-stormcast/notebooks/stormcast_training_notebook.ipynb
-          - 2. Inference: notebooks/session-1-stormcast/notebooks/stormcast_inference_notebook.ipynb
-      - "Session 2: Earth2Studio":
-          - 1. Welcome to NVIDIA Earth-2: notebooks/session-2-earth2studio/01-welcome-and-introduction.ipynb
-          - 2. Medium-Range Forecasting: notebooks/session-2-earth2studio/02-medium-range-forecasting.ipynb
-          - 3. Exploration and Validation: notebooks/session-2-earth2studio/03-exploration-and-validation.ipynb
-          - 4. Downscaling Pipeline: notebooks/session-2-earth2studio/04-downscaling-pipeline.ipynb
+  - Course:
+      - Earth2Studio:
+          - 1. Welcome to NVIDIA Earth-2: notebooks/earth2studio/01-welcome-and-introduction.ipynb
+          - 2. Medium-Range Forecasting: notebooks/earth2studio/02-medium-range-forecasting.ipynb
+          - 3. Exploration and Validation: notebooks/earth2studio/03-exploration-and-validation.ipynb
+          - 4. Downscaling Pipeline: notebooks/earth2studio/04-downscaling-pipeline.ipynb
+      - StormCast:
+          - Introduction to StormCast: notebooks/stormcast/OVERVIEW.md
+          - 1. Training StormCast with PhysicsNeMo: notebooks/stormcast/01-training.ipynb
+          - 2. Running Nowcasting with StormCast: notebooks/stormcast/02-inference.ipynb
   - Workshops:
       - workshops/index.md
-      - AIS: workshops/ais.md
-  - Resources:
-      - Prior Trainings & Resources: resources.md
+      - AGU 2026 Workshops: workshops/2026-agu.md
+      - Getting Started on Brev: workshops/2026-agu-brev.md
+  - Resources: resources.md

@@ -897,3 +897,59 @@
 .md-banner .md-banner__button {
   color: inherit;
 }
+
+/* A notebook's own title repeats the page title that comes from the nav.
+   Hide it on the site; it still shows when the notebook is opened in Jupyter. */
+.md-typeset h2.nb-title {
+  display: none;
+}
+
+/* Notebook pages: close the gap between the page title and the first heading. */
+.md-typeset h1:has(~ .jupyter-wrapper) {
+  margin-bottom: 0.4em;
+}
+
+.md-typeset .jupyter-wrapper .jp-Notebook {
+  padding-top: 0;
+}
+
+.md-typeset .jupyter-wrapper .jp-Cell:first-child {
+  padding-top: 0;
+}
+
+.md-typeset h2.nb-title + h2,
+.md-typeset .jupyter-wrapper .jp-Cell:first-child .jp-RenderedHTMLCommon > :is(h1, h2, h3):first-child,
+.md-typeset .jupyter-wrapper .jp-Cell:first-child .jp-RenderedHTMLCommon > p:first-child + :is(h2, h3) {
+  margin-top: 0.4em;
+}
+
+/* Center a table on the page: wrap it in <div class="center-table" markdown>. */
+.md-typeset .center-table .md-typeset__scrollwrap { text-align: center; }
+.md-typeset .center-table table:not([class]) { text-align: left; }
+
+/* Resources page cards: tag line, title, text, then buttons pinned to the bottom. */
+.md-typeset .grid.cards.resource-cards > ul > li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.2rem;
+}
+.md-typeset .resource-cards .resource-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-primary-fg-color);
+}
+.md-typeset .resource-cards > ul > li > p { margin: 0 0 0.6em; }
+.md-typeset .resource-cards > ul > li > p:nth-child(2) { font-size: 0.85rem; line-height: 1.35; }
+.md-typeset .resource-cards > ul > li > p:last-child {
+  margin: auto 0 0;
+  padding-top: 0.6em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.md-typeset .resource-cards .md-button {
+  font-size: 0.68rem;
+  padding: 0.35em 0.9em;
+}

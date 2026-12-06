@@ -2,6 +2,13 @@
 
 # StormCast: Kilometer-Scale Convection Allowing Model Emulation using Generative Diffusion Modeling
 
+!!! note "Background reading"
+
+    This page is the description of the upstream PhysicsNeMo StormCast
+    example. Read it for background and skip its setup and training steps:
+    the [training](01-training.ipynb) and [inference](02-inference.ipynb)
+    notebooks set everything up for you.
+
 ## Problem overview
 
 Convection-allowing models (CAMs) are essential tools for forecasting severe thunderstorms and
